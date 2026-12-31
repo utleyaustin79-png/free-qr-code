@@ -103,7 +103,7 @@ export function encodeContent(type: TypeContenuQR, values: Record<string, string
       const parts = [`mailto:${values.email || ''}`];
       if (values.objet) parts.push(`subject=${encodeURIComponent(values.objet)}`);
       if (values.message) parts.push(`body=${encodeURIComponent(values.message)}`);
-      return parts.length > 1 ? parts.join('?') : parts[0];
+      return parts.length > 1 ? `${parts[0]}?${parts.slice(1).join('&')}` : parts[0];
     }
     case 'telephone':
       return `tel:${values.telephone || ''}`;
